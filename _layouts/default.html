@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>{% if page.title %}{{ page.title }} — {% endif %}PortLans Solar2D</title>
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
   <link rel="icon" href="{{ site.baseurl }}/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css">
@@ -44,5 +44,15 @@
       <p class="footer-note">Uso pessoal, a partir de uma cópia própria. Sem jogos, sem assets, sem distribuição.</p>
     </div>
   </footer>
+
+  <script>
+    // No GitHub Pages, os documentos são publicados como .html.
+    // No GitHub, os links .md continuam funcionando no visualizador de Markdown.
+    document.querySelectorAll('a[href$=".md"]').forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (!href || href.indexOf('://') !== -1) return;
+      link.setAttribute('href', href.replace(/\.md$/, '.html'));
+    });
+  </script>
 </body>
 </html>
