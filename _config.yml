@@ -1,0 +1,5 @@
+title: PortLans Solar2D
+description: Base de conhecimento para ports de jogos Solar2D / Corona SDK em portáteis Linux ARM64.
+url: https://yuki-bits.github.io
+baseurl: /PortLans-Solar2D
+markdown: kramdown
